@@ -1,0 +1,134 @@
+/* Import Inter font from Google Fonts */
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap');
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  :root {
+    /* Teal/Indigo Color Palette - Light Mode */
+    --background: 0 0% 100%;
+    --foreground: 222.2 47.4% 11.2%;
+    
+    --card: 0 0% 100%;
+    --card-foreground: 222.2 47.4% 11.2%;
+    
+    --popover: 0 0% 100%;
+    --popover-foreground: 222.2 47.4% 11.2%;
+    
+    /* Primary: Teal */
+    --primary: 173 80% 40%;
+    --primary-foreground: 0 0% 100%;
+    
+    /* Secondary: Indigo */
+    --secondary: 239 84% 67%;
+    --secondary-foreground: 0 0% 100%;
+    
+    /* Accent: Light Teal */
+    --accent: 174 44% 96%;
+    --accent-foreground: 173 80% 40%;
+    
+    --muted: 210 40% 96.1%;
+    --muted-foreground: 215.4 16.3% 46.9%;
+    
+    --destructive: 0 84.2% 60.2%;
+    --destructive-foreground: 0 0% 100%;
+    
+    --border: 214.3 31.8% 91.4%;
+    --input: 214.3 31.8% 91.4%;
+    --ring: 173 80% 40%;
+    
+    --radius: 0.5rem;
+    
+    /* Custom gradient colors */
+    --gradient-from: 174 100% 95%;
+    --gradient-via: 239 100% 97%;
+    --gradient-to: 280 100% 98%;
+  }
+
+  .dark {
+    /* Teal/Indigo Color Palette - Dark Mode */
+    --background: 222.2 47.4% 6%;
+    --foreground: 210 40% 98%;
+    
+    --card: 222.2 47.4% 8%;
+    --card-foreground: 210 40% 98%;
+    
+    --popover: 222.2 47.4% 8%;
+    --popover-foreground: 210 40% 98%;
+    
+    /* Primary: Teal (slightly brighter for dark mode) */
+    --primary: 173 80% 45%;
+    --primary-foreground: 222.2 47.4% 11.2%;
+    
+    /* Secondary: Indigo */
+    --secondary: 239 84% 67%;
+    --secondary-foreground: 222.2 47.4% 11.2%;
+    
+    /* Accent: Dark Teal */
+    --accent: 173 50% 15%;
+    --accent-foreground: 173 80% 70%;
+    
+    --muted: 217.2 32.6% 17.5%;
+    --muted-foreground: 215 20.2% 65.1%;
+    
+    --destructive: 0 62.8% 50%;
+    --destructive-foreground: 0 0% 100%;
+    
+    --border: 217.2 32.6% 17.5%;
+    --input: 217.2 32.6% 17.5%;
+    --ring: 173 80% 45%;
+    
+    /* Custom gradient colors for dark mode */
+    --gradient-from: 222.2 47.4% 8%;
+    --gradient-via: 239 50% 12%;
+    --gradient-to: 280 40% 10%;
+  }
+}
+
+@layer base {
+  * {
+    @apply border-border;
+  }
+  
+  body {
+    @apply bg-background text-foreground;
+    font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', 'Roboto', 'Oxygen', 'Ubuntu', 'Cantarell', sans-serif;
+    font-feature-settings: 'cv02', 'cv03', 'cv04', 'cv11';
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+    text-rendering: optimizeLegibility;
+  }
+  
+  /* Smooth scrolling */
+  html {
+    scroll-behavior: smooth;
+  }
+}
+
+@layer utilities {
+  /* Gradient backgrounds */
+  .bg-gradient-light {
+    background: linear-gradient(135deg, 
+      hsl(var(--gradient-from)) 0%, 
+      hsl(var(--gradient-via)) 50%, 
+      hsl(var(--gradient-to)) 100%);
+  }
+  
+  .bg-gradient-subtle {
+    background: linear-gradient(to bottom right, 
+      hsl(var(--background)) 0%, 
+      hsl(var(--accent)) 100%);
+  }
+  
+  /* Text gradient */
+  .text-gradient {
+    @apply bg-clip-text text-transparent bg-gradient-to-r from-primary via-secondary to-primary;
+  }
+  
+  /* Smooth transitions */
+  .transition-smooth {
+    transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+  }
+}
